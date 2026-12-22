@@ -12,10 +12,6 @@ RUN set -eux; \
 
 FROM wordpress:php8.6
 
-RUN apt-get update; \
-    docker-php-source delete; \
-    rm -r /var/cache/*
-
 COPY --from=memcache --chown=root:root \
 /usr/local/lib/php/extensions/no-debug-zts-20261112/memcache.so \
 /usr/local/lib/php/extensions/no-debug-zts-20261112/memcache.so
